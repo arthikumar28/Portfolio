@@ -89,19 +89,7 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .nav-links a { position: relative; transition: color 0.2s ease; }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 0;
-      height: 1.5px;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
     .nav-links a:hover { color: var(--white); }
-    .nav-links a:hover::after { width: 100%; }
 
     .btn {
       display: inline-flex;
@@ -112,11 +100,11 @@
       font-weight: 600;
       font-size: 0.9rem;
       border: 1px solid var(--border);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+    .btn:hover { transform: translateY(-2px); }
     .btn-primary { background: var(--white); color: #0b0b0c; border-color: var(--white); }
     .btn-ghost { background: var(--surface); color: var(--white); }
 
@@ -128,32 +116,56 @@
       font-weight: 700;
       letter-spacing: -0.03em;
       margin-bottom: 10px;
-      background: linear-gradient(180deg, #ffffff 0%, #b4bcc8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
     }
     .section-head p { color: var(--muted); font-size: 1rem; }
 
-    /* Framer-style Staggered Scroll Reveal */
-    .reveal [data-stagger],
-    .reveal.stagger-self {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
-      transition-delay: var(--d, 0ms);
+    /* Shimmering Gradient Shine Effect for Inner Headings */
+    .shine-heading {
+      background: linear-gradient(
+        110deg,
+        #f4f4f6 0%,
+        #93c5fd 22%,
+        #ffffff 36%,
+        #38bdf8 52%,
+        #e9d5ff 68%,
+        #f4f4f6 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: headingShine 4.5s linear infinite;
     }
-    .reveal.is-visible [data-stagger],
-    .reveal.is-visible.stagger-self {
-      opacity: 1;
-      transform: translateY(0);
+    @keyframes headingShine {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    /* Scroll & Text Reveals */
+    @keyframes textRunIn {
+      0% { opacity: 0; transform: translate3d(0, 22px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal.is-visible .run-text {
+      animation: textRunIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--d, 0ms);
+    }
+    .hero .run-text {
+      animation: textRunIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--d, 0ms);
     }
 
     /* Hero */
     .hero {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 44px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
       align-items: center;
       padding-top: 56px;
     }
@@ -171,49 +183,67 @@
     }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
     .hero h1 {
-      font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+      font-size: clamp(2.4rem, 4.6vw, 3.45rem);
       line-height: 1.08;
       font-weight: 800;
       letter-spacing: -0.04em;
       margin-bottom: 14px;
-      background: linear-gradient(120deg, #ffffff 0%, #ffffff 45%, #7dd3fc 52%, #ffffff 60%, #a1a1aa 100%);
-      background-size: 220% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: headline-sheen 7s ease-in-out infinite;
     }
-    @keyframes headline-sheen {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    .hero-sub { font-size: 1.05rem; color: #d4d4d8; font-weight: 500; margin-bottom: 18px; }
-    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 26px; max-width: 580px; }
+    .hero-sub { font-size: 1.02rem; color: #d4d4d8; font-weight: 500; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 0.98rem; margin-bottom: 24px; max-width: 560px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Compact hero icon strip matching reference */
+    .hero-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .hero-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .hero-icon-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      background: var(--surface-2);
+    }
+    .hero-icon-box svg { width: 24px; height: 24px; }
+
+    /* Smaller framed portrait matching reference */
     .portrait-frame {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 18px;
+      border-radius: 22px;
+      padding: 14px;
       overflow: hidden;
-      min-height: 410px;
+      width: 100%;
+      max-width: 360px;
+      justify-self: center;
       display: grid;
       place-items: center;
     }
     .portrait-frame img {
       width: 100%;
-      aspect-ratio: 4 / 4.3;
+      height: 350px;
       object-fit: cover;
       object-position: center top;
-      border-radius: 16px;
+      border-radius: 14px;
       display: block;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .portrait-frame:hover img { transform: scale(1.08); }
+    .portrait-frame:hover img { transform: scale(1.05); }
     .portrait-fallback {
       width: 100%;
-      min-height: 374px;
-      border-radius: 16px;
+      height: 350px;
+      border-radius: 14px;
       background: radial-gradient(circle at 30% 20%, rgba(56, 189, 248, 0.25), rgba(22, 89, 142, 0.18) 45%, #111216 100%);
       border: 1px dashed rgba(255, 255, 255, 0.18);
       display: flex;
@@ -221,17 +251,17 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px;
-      gap: 10px;
+      padding: 20px;
+      gap: 8px;
     }
 
-    /* Centered Wrapped Technical Skills Grid with Icons */
+    /* Centered Wrapped Technical Skills Grid with Colorful Icons */
     .skills-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 14px;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
     }
     .skill-pill {
@@ -245,23 +275,24 @@
       font-size: 0.94rem;
       font-weight: 600;
       color: #e4e4e7;
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
     .skill-pill:hover {
-      transform: translateY(-4px) scale(1.04);
+      transform: translateY(-3px) scale(1.03);
       border-color: rgba(56, 189, 248, 0.65);
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.12);
       color: var(--white);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.24);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
     }
-    .skill-icon {
-      width: 18px;
-      height: 18px;
+    .skill-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
+    .skill-badge svg { width: 15px; height: 15px; }
 
     /* Featured Projects Grid */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -272,9 +303,9 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .media-card:hover { border-color: rgba(56, 189, 248, 0.5); transform: translateY(-5px); }
+    .media-card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-4px); }
     .thumb-box {
       position: relative;
       aspect-ratio: 16 / 10;
@@ -286,9 +317,9 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .media-card:hover .thumb-box img { transform: scale(1.12); }
+    .media-card:hover .thumb-box img { transform: scale(1.1); }
     .card-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
     .card-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
     .card-body p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; flex: 1; }
@@ -305,9 +336,9 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--white);
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .pill-link:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); transform: translateY(-2px); }
+    .pill-link:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.14); }
 
     /* Experience & Education */
     .stack { display: grid; gap: 18px; max-width: 900px; margin: 0 auto; }
@@ -316,9 +347,9 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 26px 28px;
-      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: border-color 0.25s ease, transform 0.25s ease;
     }
-    .panel:hover { border-color: rgba(56, 189, 248, 0.4); transform: translateY(-3px); }
+    .panel:hover { border-color: rgba(56, 189, 248, 0.35); transform: translateY(-2px); }
     .panel-top {
       display: flex;
       justify-content: space-between;
@@ -353,17 +384,14 @@
       height: 100%;
       object-fit: cover;
       filter: brightness(0.45);
-      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
       z-index: 1;
     }
     .cta-banner:hover .cta-banner-bg {
-      transform: scale(1.12);
-      filter: brightness(0.32);
+      transform: scale(1.1);
+      filter: brightness(0.35);
     }
-    .cta-banner-content {
-      position: relative;
-      z-index: 2;
-    }
+    .cta-banner-content { position: relative; z-index: 2; }
     .cta-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 10px; }
     .cta-banner p { color: #d4d4d8; max-width: 520px; margin: 0 auto 22px; }
 
@@ -439,13 +467,12 @@
       .hero, .grid-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .footer-links { text-align: left; }
+      .portrait-frame { max-width: 320px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero h1, .reveal [data-stagger], .reveal.stagger-self, .portrait-frame img, .thumb-box img, .cta-banner-bg, .skill-pill, .btn, .panel {
+      .shine-heading, .run-text, .thumb-box img, .cta-banner-bg, .portrait-frame img {
         animation: none !important;
         transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
       }
     }
   </style>
@@ -480,25 +507,44 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero reveal">
+    <section class="hero">
       <div>
-        <div class="status-pill" data-stagger><span class="status-dot"></span>Available for work</div>
-        <h1 data-stagger>Amuthalakshmi K</h1>
-        <div class="hero-sub" data-stagger>Junior Data Scientist &bull; Machine Learning &amp; Generative AI Engineer &bull; Data Analyst</div>
-        <p data-stagger>
+        <div class="status-pill run-text" style="--d:0ms"><span class="status-dot"></span>Available for work</div>
+        <h1 class="run-text" style="--d:90ms">Amuthalakshmi K</h1>
+        <div class="hero-sub run-text" style="--d:180ms">Junior Data Scientist &bull; Machine Learning &amp; Generative AI Engineer &bull; Data Analyst</div>
+        <p class="run-text" style="--d:260ms">
           Results-driven Data Analyst and MIS Executive with 5.5+ years of experience transforming
           multi-departmental raw data into actionable business insights across sales and operations.
           Building end-to-end predictive ML web applications, LSTM NLP models, and LLM workflows at
           Vinsup Skill Academy (2026).
         </p>
-        <div class="hero-actions" data-stagger>
+        <div class="hero-actions run-text" style="--d:340ms">
           <a href="#projects" class="btn btn-primary">See my works</a>
           <button type="button" class="btn btn-ghost" onclick="document.getElementById('resumeModal').showModal()">Preview Resume</button>
           <a href="mailto:arthikumar28@gmail.com" class="btn btn-ghost">Contact Me &rarr;</a>
         </div>
+
+        <!-- Smaller Tool Icons Row below Hero Buttons -->
+        <div class="hero-icons run-text" style="--d:420ms" aria-label="Core analytics tools">
+          <div class="hero-icon-box" title="Power BI">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="11" width="3.5" height="9" rx="1" fill="#facc15"/><rect x="10.25" y="7" width="3.5" height="13" rx="1" fill="#eab308"/><rect x="16.5" y="4" width="3.5" height="16" rx="1" fill="#fde047"/></svg>
+          </div>
+          <div class="hero-icon-box" title="Python">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#ffd43b" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          </div>
+          <div class="hero-icon-box" title="Excel">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="#16a34a"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="hero-icon-box" title="Tableau">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2.2"><path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+          </div>
+          <div class="hero-icon-box" title="MySQL">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>
+          </div>
+        </div>
       </div>
 
-      <div class="portrait-frame" data-stagger>
+      <div class="portrait-frame">
         <img
           src="assets/Profile%20Pic.jpeg"
           alt="Amuthalakshmi K"
@@ -513,101 +559,45 @@
       </div>
     </section>
 
-    <!-- TECHNICAL SKILLS -->
+    <!-- TECHNICAL SKILLS WITH COLORFUL ICONS -->
     <section id="skills" class="reveal">
       <div class="section-head">
-        <h2 data-stagger>Technical Skills</h2>
-        <p data-stagger>Tools and technologies that help me uncover meaningful insights from data.</p>
+        <h2 class="shine-heading run-text" style="--d:0ms">Technical Skills</h2>
+        <p class="run-text" style="--d:110ms">Tools and technologies that help me uncover meaningful insights from data.</p>
       </div>
       <div class="skills-grid">
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#3776AB" d="M12 2c-3.8 0-3.6 1.6-3.6 1.6v2h3.7v.6H7s-2.4-.3-2.4 3.5 2.1 3.7 2.1 3.7h1.2v-1.8s-.1-2.1 2.1-2.1h3.5s2 0 2-2V4.1S16.5 2 12 2Zm-2 1.3a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4Z"/><path fill="#FFD43B" d="M12 22c3.8 0 3.6-1.6 3.6-1.6v-2h-3.7v-.6H17s2.4.3 2.4-3.5-2.1-3.7-2.1-3.7h-1.2v1.8s.1 2.1-2.1 2.1h-3.5s-2 0-2 2v2.1S7.5 22 12 22Zm2-1.3a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4Z"/></svg>
-          </span>Python
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><ellipse cx="12" cy="6" rx="7" ry="3" fill="#38BDF8"/><path fill="#0284C7" d="M5 6v5c0 1.7 3.1 3 7 3s7-1.3 7-3V6c0 1.7-3.1 3-7 3S5 7.7 5 6Zm0 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5c0 1.7-3.1 3-7 3s-7-1.3-7-3Z"/></svg>
-          </span>MySQL
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="4" y="4" width="3" height="16" rx="1" fill="#818CF8"/><rect x="10.5" y="7" width="3" height="13" rx="1" fill="#38BDF8"/><rect x="17" y="3" width="3" height="17" rx="1" fill="#FBBF24"/></svg>
-          </span>Pandas
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4DABCF" d="M12 2 4 6.5v11L12 22l8-4.5v-11L12 2Zm0 2.4 5.5 3.1L12 10.6 6.5 7.5 12 4.4Z"/></svg>
-          </span>NumPy
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#F89939"/><path fill="#fff" d="M8 13.5c2-3 6-3 8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-          </span>scikit-learn
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#FF6F00" d="M12 2 4 6.5v5.5l4-2.2v6.6l4 2.3V2Zm1 0v19.1l4-2.3v-6.6l4 2.2V6.5L13 2Z"/></svg>
-          </span>TensorFlow &amp; Keras
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="6" cy="12" r="2.5" fill="#38BDF8"/><circle cx="12" cy="6" r="2.5" fill="#A78BFA"/><circle cx="12" cy="18" r="2.5" fill="#A78BFA"/><circle cx="18" cy="12" r="2.5" fill="#34D399"/><path stroke="#94A3B8" stroke-width="1.6" d="m8.2 10.8 2-3.2m-2 5.6 2 3.2m3.6-8.8 2 3.2m-2 5.6 2-3.2"/></svg>
-          </span>LSTM &amp; NLP
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#34D399" d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2Z"/></svg>
-          </span>LLMs, RAG &amp; LangChain
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="4" y="4" width="16" height="16" rx="4" fill="#E2E8F0"/><path fill="#0B0B0C" d="M8 8h8v2.2h-5.6v1.6H15V14h-4.6v4H8V8Z"/></svg>
-          </span>Flask &amp; FastAPI
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#F05032" d="M21.4 10.8 13.2 2.6a1.7 1.7 0 0 0-2.4 0L9.1 4.3l2.1 2.1a2 2 0 0 1 2.6 2.6l2 2a2 2 0 1 1-1.2 1.1l-1.9-1.9v5a2 2 0 1 1-1.7 0V11a2 2 0 0 1-1.1-2.6L7.4 6.3 2.6 11.1a1.7 1.7 0 0 0 0 2.4l8.2 8.2a1.7 1.7 0 0 0 2.4 0l8.2-8.2a1.7 1.7 0 0 0 0-2.5Z"/></svg>
-          </span>Docker &amp; Git
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#0078D4" d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg>
-          </span>PySpark &amp; Azure
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="12" width="4" height="8" rx="1" fill="#F2C811"/><rect x="10" y="8" width="4" height="12" rx="1" fill="#F2C811"/><rect x="17" y="4" width="4" height="16" rx="1" fill="#E6AD00"/></svg>
-          </span>Power BI &amp; DAX
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="#E97627" d="M11.2 3v3.4H7.8v1.6h3.4v3.4h1.6V8h3.4V6.4h-3.4V3h-1.6Zm-5 7v2.4H4v1.4h2.2v2.4h1.4v-2.4h2.2v-1.4H7.6V10H6.2Zm10.6 2v2.6h-2.6V16h2.6v2.6h1.4V16h2.6v-1.4h-2.6V12h-1.4Z"/></svg>
-          </span>Tableau
-        </span>
-        <span class="skill-pill" data-stagger>
-          <span class="skill-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="2" fill="#217346"/><path fill="#fff" d="M7.5 8.5h2.2l1.8 2.8 1.8-2.8h2.2l-2.9 4.2 3 4.3h-2.3l-1.9-2.9-1.9 2.9H7.2l3-4.3-2.7-4.2Z"/></svg>
-          </span>Advanced Excel
-        </span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(55,118,171,0.22);color:#ffd43b;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span>Python</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(0,117,143,0.24);color:#38bdf8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></svg></span>MySQL</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(129,140,248,0.24);color:#a5b4fc;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>Pandas</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(77,171,207,0.24);color:#67e8f9;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16v16H4z"/><path d="M8 16V8l8 8V8"/></svg></span>NumPy</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(247,147,30,0.24);color:#fb923c;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>scikit-learn</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(255,111,0,0.24);color:#ff8f00;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>TensorFlow &amp; Keras</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(168,85,247,0.24);color:#d8b4fe;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>LSTM &amp; NLP</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(236,72,153,0.24);color:#f472b6;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg></span>LLMs, RAG &amp; LangChain</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(34,197,94,0.22);color:#4ade80;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span>Flask &amp; FastAPI</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(240,80,50,0.24);color:#f87171;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>Docker &amp; Git</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(14,165,233,0.24);color:#7dd3fc;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg></span>PySpark &amp; Azure</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(242,200,17,0.24);color:#facc15;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/></svg></span>Power BI &amp; DAX</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(233,118,30,0.24);color:#fb923c;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg></span>Tableau</span>
+        <span class="skill-pill"><span class="skill-badge" style="background:rgba(33,115,70,0.28);color:#34d399;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 4v16"/></svg></span>Advanced Excel</span>
       </div>
     </section>
 
     <!-- FEATURED PROJECTS -->
     <section id="projects" class="reveal">
       <div class="section-head">
-        <h2 data-stagger>Featured Projects</h2>
-        <p data-stagger>A range of projects demonstrating how I turn ideas into functional experiences.</p>
+        <h2 class="shine-heading run-text" style="--d:0ms">Featured Projects</h2>
+        <p class="run-text" style="--d:110ms">A range of projects demonstrating how I turn ideas into functional experiences.</p>
       </div>
 
       <div class="grid-2">
-        <article class="media-card" data-stagger>
+        <article class="media-card">
           <div class="thumb-box">
             <img src="assets/proj-cx.png" alt="Customer Experience Intelligence Platform" />
           </div>
           <div class="card-body">
-            <h3>Customer Experience Intelligence Platform</h3>
-            <p>
+            <h3 class="run-text" style="--d:60ms">Customer Experience Intelligence Platform</h3>
+            <p class="run-text" style="--d:120ms">
               Built an end-to-end predictive Flask REST web application to detect delivery delays and negative
               review risks using Regression, Classification, K-Means segmentation, and LSTM NLP.
             </p>
@@ -618,13 +608,13 @@
           </div>
         </article>
 
-        <article class="media-card" data-stagger>
+        <article class="media-card">
           <div class="thumb-box">
             <img src="assets/proj-retail.png" alt="End-to-End Retail Sales Analytics &amp; ML Segmentation" />
           </div>
           <div class="card-body">
-            <h3>End-to-End Retail Sales Analytics &amp; ML Segmentation</h3>
-            <p>
+            <h3 class="run-text" style="--d:60ms">End-to-End Retail Sales Analytics &amp; ML Segmentation</h3>
+            <p class="run-text" style="--d:120ms">
               Multi-tool pipeline across a 9-table retail schema combining Excel standardization, MySQL KPI
               queries, Python RFM K-Means clustering, and interactive Power BI reporting.
             </p>
@@ -635,13 +625,13 @@
           </div>
         </article>
 
-        <article class="media-card" data-stagger>
+        <article class="media-card">
           <div class="thumb-box">
             <img src="assets/proj-sql.png" alt="Retail Customer &amp; Cohort SQL Analysis" />
           </div>
           <div class="card-body">
-            <h3>Retail Customer &amp; Cohort SQL Analysis</h3>
-            <p>
+            <h3 class="run-text" style="--d:60ms">Retail Customer &amp; Cohort SQL Analysis</h3>
+            <p class="run-text" style="--d:120ms">
               Designed analytical queries using multi-table CTEs, Window Functions (DENSE_RANK, LAG/LEAD),
               NTILE quartiles, and cohort retention matrices for regional fulfillment hubs.
             </p>
@@ -652,13 +642,13 @@
           </div>
         </article>
 
-        <article class="media-card" data-stagger>
+        <article class="media-card">
           <div class="thumb-box">
             <img src="assets/proj-netflix.png" alt="Netflix Content &amp; Viewer Engagement Dashboard" />
           </div>
           <div class="card-body">
-            <h3>Netflix Content &amp; Viewer Engagement Dashboard</h3>
-            <p>
+            <h3 class="run-text" style="--d:60ms">Netflix Content &amp; Viewer Engagement Dashboard</h3>
+            <p class="run-text" style="--d:120ms">
               Modeled multi-country streaming data using Star Schema relationships and custom DAX measures to
               evaluate subscription tiers, genres, release timing, and localization.
             </p>
@@ -669,13 +659,13 @@
           </div>
         </article>
 
-        <article class="media-card" data-stagger style="grid-column: 1 / -1;">
+        <article class="media-card" style="grid-column: 1 / -1;">
           <div class="thumb-box" style="aspect-ratio: 21 / 8;">
             <img src="assets/proj-excel.png" alt="Regional Sales &amp; Customer Purchase Behavior Analytics" />
           </div>
           <div class="card-body">
-            <h3>Regional Sales &amp; Customer Purchase Behavior Analytics</h3>
-            <p>
+            <h3 class="run-text" style="--d:60ms">Regional Sales &amp; Customer Purchase Behavior Analytics</h3>
+            <p class="run-text" style="--d:120ms">
               Analyzed 4,000+ ABC Electronics sales records and customer demographics using XLOOKUP,
               Pivot Tables, discount-margin regression, histograms, box plots, and trend charts.
             </p>
@@ -692,11 +682,11 @@
     <!-- PROFESSIONAL EXPERIENCE -->
     <section id="experience" class="reveal">
       <div class="section-head">
-        <h2 data-stagger>Professional Experience</h2>
-        <p data-stagger>A summary of my professional journey and the impact I've made.</p>
+        <h2 class="shine-heading run-text" style="--d:0ms">Professional Experience</h2>
+        <p class="run-text" style="--d:110ms">A summary of my professional journey and the impact I've made.</p>
       </div>
       <div class="stack">
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>MIS Executive &amp; Reporting Analyst</h3><span class="panel-date">Jul 2022 &ndash; Feb 2023</span></div>
           <div class="panel-org">Frontier Knitters Pvt Ltd, Tirupur</div>
           <ul>
@@ -705,7 +695,7 @@
             <li>Designed interactive HR and operations dashboards and validation frameworks that reduced reporting discrepancies by 30%.</li>
           </ul>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>MIS Executive &amp; Backend Executive</h3><span class="panel-date">Aug 2021 &ndash; Jun 2022</span></div>
           <div class="panel-org">Ynot Sourcings, Tirupur</div>
           <ul>
@@ -713,7 +703,7 @@
             <li>Built an incentive calculation model for 60+ sales executives and standardized monthly templates, cutting ad-hoc requests by 50%.</li>
           </ul>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>MIS Executive &amp; Backend Executive</h3><span class="panel-date">Dec 2020 &ndash; Jun 2021</span></div>
           <div class="panel-org">Ganesh Associates, Tirupur</div>
           <ul>
@@ -721,7 +711,7 @@
             <li>Standardized inter-departmental formats and reconciled multi-source records for zero-discrepancy summaries.</li>
           </ul>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>MIS Executive &amp; Backend Executive</h3><span class="panel-date">Jul 2017 &ndash; Nov 2020</span></div>
           <div class="panel-org">Aruna Agency, Tirupur</div>
           <ul>
@@ -735,19 +725,19 @@
     <!-- ACADEMIC BACKGROUND -->
     <section id="education" class="reveal">
       <div class="section-head">
-        <h2 data-stagger>Academic Background</h2>
-        <p data-stagger>The academic foundation behind my analytics and machine learning journey.</p>
+        <h2 class="shine-heading run-text" style="--d:0ms">Academic Background</h2>
+        <p class="run-text" style="--d:110ms">The academic foundation behind my analytics and machine learning journey.</p>
       </div>
       <div class="stack">
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>Master of Computer Applications (MCA)</h3><span class="panel-date">2017 &ndash; 2019</span></div>
           <div class="panel-org">Bharathiar University, Tamil Nadu &bull; 61.62%</div>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>Bachelor of Science in Computer Science (B.Sc.)</h3><span class="panel-date">2014 &ndash; 2017</span></div>
           <div class="panel-org">Manonmaniam Sundaranar University, Tamil Nadu &bull; 77.21%</div>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>Higher Secondary Certificate (12th &mdash; Computer Science)</h3><span class="panel-date">2014</span></div>
           <div class="panel-org">Tamil Nadu State Board &bull; 79.75%</div>
         </div>
@@ -757,25 +747,25 @@
     <!-- CERTIFICATIONS & TRAINING -->
     <section id="certifications" class="reveal">
       <div class="section-head">
-        <h2 data-stagger>Certifications &amp; Training</h2>
-        <p data-stagger>Programs and credentials supporting my transition into Data Science &amp; Generative AI.</p>
+        <h2 class="shine-heading run-text" style="--d:0ms">Certifications &amp; Training</h2>
+        <p class="run-text" style="--d:110ms">Programs and credentials supporting my transition into Data Science &amp; Generative AI.</p>
       </div>
       <div class="stack">
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>Data Science &amp; Generative AI Architect (Data Verse Pro)</h3><span class="panel-date">2026 (Ongoing)</span></div>
           <div class="panel-org">Vinsup Skill Academy</div>
           <ul>
             <li>Python for Data Science, Supervised &amp; Unsupervised ML, Deep Learning (ANN/CNN/RNN/LSTM), NLP, LLMs, LangChain, PySpark, Azure Cloud, and Flask/FastAPI/Docker deployment.</li>
           </ul>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>Data Analytics Program</h3><span class="panel-date">2026 (Completed)</span></div>
           <div class="panel-org">Vinsup Skill Academy</div>
           <ul>
             <li>Advanced Excel, MySQL, Power BI, Python (NumPy, Pandas, Matplotlib, Seaborn), Statistics (Hypothesis &amp; A/B Testing), and End-to-End Retail Capstone Project.</li>
           </ul>
         </div>
-        <div class="panel" data-stagger>
+        <div class="panel">
           <div class="panel-top"><h3>Government Certificate &mdash; Junior Grade Typewriting</h3><span class="panel-date">Tamil Nadu Government</span></div>
           <div class="panel-org">India</div>
         </div>
@@ -784,12 +774,12 @@
 
     <!-- CTA BANNER -->
     <section class="reveal">
-      <div class="cta-banner" data-stagger>
+      <div class="cta-banner">
         <img src="assets/cta-bg.jpg" alt="Let's Build Something Great" class="cta-banner-bg" />
         <div class="cta-banner-content">
-          <h2>Let's Build Something Great</h2>
-          <p>Let's bring your ideas to life with thoughtful analytics, machine learning, and engineering.</p>
-          <a href="mailto:arthikumar28@gmail.com" class="btn btn-primary">Contact Me &rarr;</a>
+          <h2 class="shine-heading run-text" style="--d:0ms">Let's Build Something Great</h2>
+          <p class="run-text" style="--d:120ms">Let's bring your ideas to life with thoughtful analytics, machine learning, and engineering.</p>
+          <a href="mailto:arthikumar28@gmail.com" class="btn btn-primary run-text" style="--d:220ms">Contact Me &rarr;</a>
         </div>
       </div>
     </section>
@@ -828,7 +818,7 @@
           <a href="mailto:arthikumar28@gmail.com" class="icon-btn" aria-label="Email">
             <svg viewBox="0 0 24 24"><path d="M4 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H4Zm0 2 8 5 8-5v8H4V8Zm8 3L4.8 6.5h14.4L12 11Z"/></svg>
           </a>
-          <a href="https://www.linkedin.com/in/amuthalakshmi-k-" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn">
+          <a href="https://linkedin.com/in/amuthalakshmi-k-" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.76-1.47-4.04-3.44-4.04-1.58 0-2.29.87-2.69 1.48V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.87 1.02 1.87 2.51V19.5h3.38v-6.48h-.05Z"/></svg>
           </a>
         </div>
@@ -846,13 +836,6 @@
   </footer>
 
   <script>
-    document.querySelectorAll('.reveal').forEach((section) => {
-      const items = section.querySelectorAll('[data-stagger]');
-      items.forEach((el, index) => {
-        el.style.setProperty('--d', `${Math.min(index * 65, 420)}ms`);
-      });
-    });
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -862,7 +845,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.12 }
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
   </script>
